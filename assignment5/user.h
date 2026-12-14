@@ -19,6 +19,14 @@ public:
    * STUDENT TODO:
    * Your custom operators and special member functions will go here!
    */
+   friend std::ostream& operator<<(std::ostream& os, const User& user);
+   ~User();
+   User(const User& user); //copy constructor
+   User& operator=(const User& user); //copy assignment
+   User(User&& user)=delete;
+   User& operator= (User&& user) = delete;
+   User& operator+= (User& rhs);
+   bool operator<(const User& rhs) const;
 
 private:
   std::string _name;
