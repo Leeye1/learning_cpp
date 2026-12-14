@@ -13,6 +13,7 @@ namespace cs106l {
 template <typename T> class unique_ptr {
 private:
   /* STUDENT TODO: What data must a unique_ptr keep track of? */
+  T* p;
 
 public:
   /**
@@ -22,7 +23,7 @@ public:
    */
   unique_ptr(T* ptr) {
     /* STUDENT TODO: Implement the constructor */
-    throw std::runtime_error("Not implemented: unique_ptr(T* ptr)");
+    p=ptr;
   }
 
   /**
@@ -30,7 +31,7 @@ public:
    */
   unique_ptr(std::nullptr_t) {
     /* STUDENT TODO: Implement the nullptr constructor */
-    throw std::runtime_error("Not implemented: unique_ptr(std::nullptr_t)");
+    p = nullptr;
   }
 
   /**
@@ -45,7 +46,7 @@ public:
    */
   T& operator*() {
     /* STUDENT TODO: Implement the dereference operator */
-    throw std::runtime_error("Not implemented: operator*()");
+    return *p;
   }
 
   /**
@@ -54,7 +55,7 @@ public:
    */
   const T& operator*() const {
     /* STUDENT TODO: Implement the dereference operator (const) */
-    throw std::runtime_error("Not implemented: operator*() const");
+    return *p;
   }
 
   /**
@@ -64,7 +65,7 @@ public:
    */
   T* operator->() {
     /* STUDENT TODO: Implement the arrow operator */
-    throw std::runtime_error("Not implemented: operator->()");
+    return p;
   }
 
   /**
@@ -74,7 +75,7 @@ public:
    */
   const T* operator->() const {
     /* STUDENT TODO: Implement the arrow operator */
-    throw std::runtime_error("Not implemented: operator->() const");
+    return p;
   }
 
   /**
@@ -84,7 +85,7 @@ public:
    */
   operator bool() const {
     /* STUDENT TODO: Implement the boolean conversion operator */
-    throw std::runtime_error("Not implemented: operator bool() const");
+    return p!=nullptr ? true:false;
   }
 
   /** STUDENT TODO: In the space below, do the following:
@@ -94,6 +95,24 @@ public:
    * - Implement the move constructor
    * - Implement the move assignment operator
    */
+   ~unique_ptr(){
+      delete p;
+   }
+   unique_ptr(const unique_ptr& other)=delete;
+   unique_ptr& operator=(const unique_ptr& other)=delete;
+   unique_ptr(unique_ptr&& other){
+    p=other.p;
+    other.p = nullptr;
+   }
+   unique_ptr& operator=(unique_ptr&& other)  {
+    if(this == &other) return *this;
+
+    delete this->p;
+    this->p = other.p;
+    other.p=nullptr;
+    return *this;
+   }
+
 };
 
 /**
